@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Cinzel', serif;
+    }
+
+    body {
+        @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white;
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-white/10 backdrop-blur-md border border-white/20;
+    }
+
+    .glass-card {
+        @apply glass rounded-2xl p-6 shadow-2xl;
+    }
+
+    .glow-hover {
+        @apply transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/25 hover:scale-105;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+    }
+
+    .gold-text {
+        @apply text-gold-400;
+        text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-glow {
+        animation: glow 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes glow {
+
+        0%,
+        100% {
+            opacity: 0.3;
+        }
+
+        50% {
+            opacity: 0.6;
+        }
+    }
+}
